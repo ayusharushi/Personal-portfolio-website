@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ayush Kumar — Web Developer Portfolio</title>
+  <meta name="description" content="Personal portfolio showcasing projects, skills, and experience of a web developer." />
+  <style>
+    :root{
+      --bg:#0b1220; --card:#0f1724; --muted:#98a2ad; --accent:#00c8ff; --accent-2:#6ee7b7; --glass:rgba(255,255,255,0.03);
+      --radius:14px; --container:1100px; --nav-h:68px; --shadow:0 10px 30px rgba(2,6,23,0.6);
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#071027 0%, #071625 100%);color:#e6eef6;-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+
+    /* Layout */
+    .site{min-height:100vh;display:flex;flex-direction:column}
+    .container{width:min(var(--container),96%);margin:0 auto}
+
+    /* NAV */
+    header{position:sticky;top:18px;z-index:999;display:flex;justify-content:center}
+    nav{width:min(var(--container),96%);background:var(--nav-bg,rgba(255,255,255,0.03));backdrop-filter:blur(8px);border-radius:12px;padding:10px 16px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow)}
+    .logo{display:flex;align-items:center;gap:12px;font-weight:700}
+    .logo .mark{width:12px;height:12px;border-radius:50%;background:linear-gradient(90deg,var(--accent),var(--accent-2));box-shadow:0 8px 24px rgba(0,200,255,0.06)}
+    .nav-links{margin-left:auto;display:flex;gap:14px;align-items:center}
+    .nav-links a{padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--muted);font-weight:600}
+    .nav-links a:hover{color:var(--accent)}
+    .cta{background:linear-gradient(90deg,var(--accent),var(--accent-2));padding:8px 12px;border-radius:10px;color:#032;font-weight:800;text-decoration:none}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:360px 1fr;gap:28px;align-items:center;padding:80px 0}
+    .hero-card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:20px;border-radius:14px;box-shadow:var(--shadow)}
+    .photo{width:320px;height:320px;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#0b1220,#071022);display:flex;align-items:center;justify-content:center;border:4px solid rgba(255,255,255,0.02)}
+    .photo img{width:100%;height:100%;object-fit:cover}
+    .hero-content h1{font-size:36px;margin:0 0 8px}
+    .hero-content p.lead{margin:0;color:var(--muted);font-size:16px}
+    .skill-badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+    .badge{padding:8px 10px;border-radius:999px;background:rgba(255,255,255,0.02);font-weight:700;font-size:13px}
+
+    /* Sections */
+    section{padding:48px 0}
+    .section-title{display:flex;align-items:end;gap:12px;margin-bottom:18px}
+    .section-title h2{margin:0}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+
+    /* About */
+    .about-grid{display:grid;grid-template-columns:1fr 360px;gap:18px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:20px;border-radius:12px}
+    .muted{color:var(--muted)}
+
+    /* Projects */
+    .project{border-radius:12px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:16px}
+    .project .meta{display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:var(--muted)}
+
+    /* Experience */
+    .timeline{display:flex;flex-direction:column;gap:12px}
+    .job{padding:14px;border-radius:10px;background:rgba(255,255,255,0.01)}
+    .job h4{margin:0}
+    .job p{margin:6px 0 0;color:var(--muted)}
+
+    /* Contact */
+    .contact-form{display:grid;gap:8px}
+    input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:10px;border-radius:8px;color:var(--text)}
+    button[type=submit]{background:linear-gradient(90deg,var(--accent),var(--accent-2));border:none;padding:10px 14px;border-radius:10px;color:#032;font-weight:800;cursor:pointer}
+
+    footer{padding:28px 0;color:var(--muted);font-size:14px}
+
+    /* Responsive */
+    @media (max-width:1000px){
+      .hero{grid-template-columns:1fr;}
+      .about-grid{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:640px){
+      .nav-links{display:none}
+      nav{padding:8px}
+      .grid{grid-template-columns:1fr}
+    }
+
+    /* small animations */
+    .reveal{opacity:0;transform:translateY(12px);transition:all 480ms cubic-bezier(.2,.9,.2,1)}
+    .reveal.in{opacity:1;transform:none}
+  </style>
+</head>
+<body>
+  <div class="site">
+    <header>
+      <nav class="container" aria-label="Primary">
+        <div class="logo"><span class="mark" aria-hidden="true"></span><span>Ayush Kumar</span></div>
+        <div class="nav-links" role="navigation">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <a href="#contact" class="cta">Hire Me</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <!-- HERO -->
+      <section id="home" class="hero">
+        <div class="hero-card reveal" style="--delay:0ms">
+          <div class="photo" aria-hidden="false">
+            <img src="https://via.placeholder.com/640x640.png?text=Your+Photo" alt="Professional photo of Ayush Kumar" />
+          </div>
+        </div>
+
+        <div class="hero-content reveal" style="--delay:120ms">
+          <h1>Hello — I'm <span style="background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent;">Ayush Kumar</span></h1>
+          <p class="lead muted">A web developer specializing in building modern, accessible, and performant web applications. I turn ideas into responsive, production-ready websites and tools.</p>
+
+          <div class="skill-badges" aria-hidden="false">
+            <div class="badge">HTML</div>
+            <div class="badge">CSS / Sass</div>
+            <div class="badge">JavaScript</div>
+            <div class="badge">React</div>
+            <div class="badge">Node.js</div>
+            <div class="badge">TypeScript</div>
+          </div>
+
+          <div style="margin-top:18px;display:flex;gap:10px;align-items:center">
+            <a class="cta" href="#projects">See Projects</a>
+            <a style="color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.03);" href="#about">About Me</a>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about">
+        <div class="section-title"><h2>About Me</h2><div class="muted">Background, education & skills</div></div>
+        <div class="about-grid">
+          <div class="card reveal">
+            <h3>Background</h3>
+            <p class="muted">I’m <strong>Ayush Kumar</strong>, an aspiring web developer and cloud computing enthusiast currently pursuing a <strong>B.C.A in Cloud Computing &amp; Virtualization</strong> at Galgotias University (2023–2026). I have learned and worked with <strong>C, C++, Java, Python, HTML, CSS, JavaScript</strong>, as well as fundamentals of <strong>cloud computing, computer networking, and machine learning</strong>. I have implemented a <em>Movie Recommendation System</em> using Machine Learning in Python and enjoy building user-friendly, accessible, and performant web applications.</p>
+
+            <h3 style="margin-top:18px">Education</h3>
+            <p class="muted"><strong>B.C.A (Cloud Computing &amp; Virtualization)</strong>, Galgotias University — <strong>2023–2026</strong></p>
+            <p class="muted"><strong>12th (CBSE)</strong>, Patna — <strong>2022–2023 (58%)</strong></p>
+            <p class="muted"><strong>10th (CBSE)</strong>, Patna — <strong>2020–2021 (68%)</strong></p>
+
+            <h3 style="margin-top:18px">Skills</h3>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+              <div class="badge">JavaScript</div>
+              <div class="badge">HTML</div>
+              <div class="badge">CSS</div>
+              <div class="badge">Python</div>
+              <div class="badge">C</div>
+              <div class="badge">C++</div>
+              <div class="badge">Java</div>
+              <div class="badge">Excel</div>
+              <div class="badge">Cloud Computing</div>
+              <div class="badge">Networking</div>
+              <div class="badge">Machine Learning</div>
+            </div>
+
+            <h3 style="margin-top:18px">Certifications</h3>
+            <ul class="muted">
+              <li>Introduction to Network — CISCO Networking (2025)</li>
+              <li>AWS Academy Cloud Foundations — AWS Academy (2025)</li>
+            </ul>
+          </div>
+
+          <aside class="card reveal">
+            <h4>Quick Facts</h4>
+            <ul class="muted">
+              <li><strong>Name:</strong> Ayush Kumar</li>
+              <li><strong>Email:</strong> <a href="mailto:ayushkr853203@gmail.com">ayushkr853203@gmail.com</a></li>
+              <li><strong>Phone:</strong> +91 9631992554</li>
+              <li><strong>Date of Birth:</strong> 09-12-2004</li>
+              <li><strong>Nationality:</strong> Indian</li>
+              <li><strong>Available for:</strong> Remote &amp; Contract</li>
+            </ul>
+
+            <h4 style="margin-top:12px">Contact</h4>
+            <div class="muted">Email me at <a href="mailto:ayushkr853203@gmail.com">ayushkr853203@gmail.com</a></div>
+            <div style="margin-top:12px"><a class="cta" href="#contact">Get in Touch</a></div>
+            <div style="margin-top:12px"><a class="cta" href="cv(Ayush kumar).pdf" download>Download Résumé</a></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects">
+        <div class="section-title"><h2>Projects</h2><div class="muted">Selected work & case studies</div></div>
+        <div class="grid">
+          <div class="project reveal">
+            <h3>Project Title One</h3>
+            <p class="muted">Short description of what the project does, technologies used, and a measurable outcome if available.</p>
+            <div class="meta"><span class="muted">React, Node.js</span><a href="#" class="muted">View →</a></div>
+          </div>
+
+          <div class="project reveal">
+            <h3>Project Title Two</h3>
+            <p class="muted">Short project summary — highlight problem solved and results.</p>
+            <div class="meta"><span class="muted">Next.js, TypeScript</span><a href="#" class="muted">View →</a></div>
+          </div>
+
+          <div class="project reveal">
+            <h3>Project Title Three</h3>
+            <p class="muted">Short description and key features.</p>
+            <div class="meta"><span class="muted">Sass, Accessibility</span><a href="#" class="muted">View →</a></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE -->
+      <section id="experience">
+        <div class="section-title"><h2>Experience</h2><div class="muted">Professional roles & responsibilities</div></div>
+        <div class="timeline">
+          <div class="job reveal">
+            <h4>Senior Frontend Developer — Company A</h4>
+            <div class="muted">YYYY – Present</div>
+            <p class="muted">Worked on building scalable component libraries, performance optimizations, and mentoring junior developers.</p>
+          </div>
+
+          <div class="job reveal">
+            <h4>Frontend Developer — Company B</h4>
+            <div class="muted">YYYY – YYYY</div>
+            <p class="muted">Built features for an e‑commerce platform, collaborated with designers, and implemented end-to-end tests.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact">
+        <div class="section-title"><h2>Contact</h2><div class="muted">Let's build something together</div></div>
+
+        <div class="card reveal">
+          <form id="contactForm" class="contact-form" aria-label="Contact form">
+            <input type="text" id="name" placeholder="Ayush Kumar" required />
+            <input type="email" id="email" placeholder="Your email" required />
+            <input type="text" id="subject" placeholder="Subject" />
+            <textarea id="message" rows="6" placeholder="Message" required></textarea>
+            <div style="display:flex;gap:8px;align-items:center">
+              <button type="submit">Send Message</button>
+              <div class="muted">Or email me at <a href="mailto:you@example.com">you@example.com</a></div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="container">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+        <div class="muted">© Ayush Kumar — Web Developer</div>
+        <div class="muted">Built with HTML, CSS & JavaScript</div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Smooth reveal on scroll
+    const reveals = Array.from(document.querySelectorAll('.reveal'));
+    const io = new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){ entry.target.classList.add('in'); io.unobserve(entry.target); }
+      });
+    },{threshold:0.12});
+    reveals.forEach(el=>io.observe(el));
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const href = a.getAttribute('href');
+        if(href.length>1){
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if(target) window.scrollTo({top: target.offsetTop - 64, behavior:'smooth'});
+        }
+      });
+    });
+
+    // Simple client-side contact handler (no server) — emulates send and clears
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit', e=>{
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const subject = document.getElementById('subject').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name || !email || !message){ alert('Please complete required fields'); return; }
+      // Here you would send data to your server or email service. We'll just show a message.
+      alert('Thanks, your message was captured locally. Integrate an API (Netlify, Formspree, or your backend) to send messages.');
+      form.reset();
+    });
+  </script>
+</body>
+</html>
